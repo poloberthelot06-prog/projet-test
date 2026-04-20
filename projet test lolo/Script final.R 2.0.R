@@ -35,7 +35,7 @@ BF$TYPMUS_f   <- fct_recode(BF$TYPMUS_f,   NULL = "Non reponse")
 BF$ACHANET2_f <- fct_recode(BF$ACHANET2_f, NULL = "Non reponse")
 BF$FREQACHA_f <- fct_recode(BF$FREQACHA_f, NULL = "Non reponse")
 BF$WEBTARIF_f <- fct_recode(BF$WEBTARIF_f, NULL = "Non reponse")
-BF$REVTOT7_f  <- fct_recode(BF$REVTOT7_f,  NULL = levels(BF$REVTOT7_f)[2])
+BF$REVTOT7_f  <- fct_recode(BF$REVTOT7_f,  NULL = "Non reponse")
 
 describe(BF$ACHANET2_f)
 describe(BF$RESOC_f)
@@ -87,7 +87,7 @@ BF %>%
   tbl_summary(
     include = c(SEXE_f, AGE6FUZ_f, DIPL5_f, REVTOT7_f, PCS8EGO_f, AGGLO5_f),
     statistic = all_categorical() ~ "{p} [{n}]",
-    digits = all_categorical() ~ c(1, 0)
+    digits = list(all_categorical() ~ c(1, 0))
   )
 
 ## b. Variables d'interet ----
@@ -102,7 +102,7 @@ BF %>%
   tbl_summary(
     include = c(RESOC_f, TYPMUS_f, ACHANET2_f, FREQACHA_f, WEBTARIF_f),
     statistic = all_categorical() ~ "{p} [{n}]",
-    digits = all_categorical() ~ c(1, 0)
+    digits = list(all_categorical() ~ c(1, 0))
   )
 
 ## c. Graphiques univaries ----
@@ -391,7 +391,7 @@ tab_g4 <- lprop(table(BF$REVTOT7_f, BF$ACHANET2_f), digits = 1)
 barplot(
   t(tab_g4[, 1:2]),
   beside      = TRUE,
-  legend.text = c("Oui", "Non"),
+  legend.text = c("Non", "Oui"),
   args.legend = list(x = "topright"),
   main        = "Achat en ligne de biens culturels selon le revenu mensuel",
   xlab        = "",
